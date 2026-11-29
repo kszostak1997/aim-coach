@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AimCoach</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/vendor/htmx.min.js"></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header>
+    <strong class="brand">AimCoach</strong>
+    <nav>
+      <a href="/matches" class="{{ 'on' if page in ('matches',) }}">Matches</a>
+      <a href="/coming/trends" class="later">Trends</a>
+      <a href="/coming/coach" class="later">Coach</a>
+      <a href="/jobs" class="{{ 'on' if page == 'jobs' }}">Jobs</a>
+      <a href="/settings" class="{{ 'on' if page == 'settings' }}">Settings</a>
+    </nav>
+  </header>
+  <main>{% block main %}{% endblock %}</main>
+</body>
+</html>

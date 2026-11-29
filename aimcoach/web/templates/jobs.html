@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Background jobs</h1>
+<table>
+  <thead><tr><th>Job</th><th>Status</th><th>Attempts</th><th>Next run</th><th>Last error</th></tr></thead>
+  <tbody>
+  {% for j in jobs %}
+  <tr><td>{{ j.kind }} <span class="muted">{{ j.payload }}</span></td><td>{{ j.status }}</td>
+    <td>{{ j.attempts }}/{{ j.max_attempts }}</td><td>{{ j.run_after | time }}</td>
+    <td class="err">{{ (j.last_error or '')[:300] }}</td></tr>
+  {% else %}<tr><td colspan="5" class="muted">No jobs yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}
