@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Matches</h1>
+<p class="muted">Matches appear here by themselves after you play. Replays are fetched a few
+minutes after the game closes; until then a match is analysed from the mouse alone.</p>
+<table>
+  <thead><tr><th>When</th><th>Match</th><th>Length</th><th>Status</th><th>Sync</th>
+    <th>Measured sens</th><th></th></tr></thead>
+  <tbody id="rows" hx-get="/matches/rows" hx-trigger="every 10s" hx-swap="innerHTML">
+    {% include "_match_rows.html" %}
+  </tbody>
+</table>
+{% endblock %}

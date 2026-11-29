@@ -1,0 +1,29 @@
+{% for m in matches %}
+<tr>
+  <td>{{ (m.start_time or m.session_started_at) | time }}</td>
+  <td>{{ m.match_id }}</td>
+  <td>{{ m.duration_s | dur }}</td>
+  <td><span class="pill {{ m.status }}">{{ status_label(m.status) }}</span>
+    {% if m.error %}<div class="err">{{ m.error }}</div>{% endif %}</td>
+  <td>{% if m.sync_peak %}r = {{ '%.2f' % m.sync_peak }}{% endif %}</td>
+  <td>{% if m.est_sensitivity %}{{ '%.3f' % m.est_sensitivity }}
+      <span class="muted">({{ '%.5f' % m.deg_per_count }}°/count)</span>{% endif %}</td>
+  <td>{% if m.status in ('mouse_only', 'error') %}
+    <button hx-post="/matches/{{ m.match_id }}/retry" hx-target="#rows">Retry</button>
+  {% endif %}</td>
+</tr>
+{% endfor %}
+{% for s in sessions %}
+<tr>
+  <td>{{ s.started_at | time }}</td>
+  <td class="muted">session {{ s.id }}</td>
+  <td>{{ ((s.ended_at or 0) - s.started_at) | dur if s.ended_at }}</td>
+  <td><span class="pill {{ 'recording' if s.status == 'recording' else 'mouse_only' }}">
+    {{ 'Recording' if s.status == 'recording' else ('Looking for replays' if s.status in
+       ('recorded', 'fetching') else 'Mouse-only') }}</span></td>
+  <td></td><td class="muted">{{ s.n_events }} events</td><td></td>
+</tr>
+{% endfor %}
+{% if not matches and not sessions %}
+<tr><td colspan="7" class="muted">Nothing recorded yet. Start Deadlock with AimCoach running.</td></tr>
+{% endif %}

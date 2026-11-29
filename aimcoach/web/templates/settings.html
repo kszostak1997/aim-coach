@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Settings</h1>
+{% if saved %}<p class="ok">Saved.</p>{% endif %}
+<form method="post" action="/settings">
+  <fieldset><legend>Replays and privacy</legend>
+    <label><input type="checkbox" name="share_steam_id" {{ 'checked' if s.share_steam_id }}>
+      Send my Steam account id (SteamID3) to deadlock-api.com to find and download my replays.</label>
+    <p class="muted">Off: nothing leaves this computer; only replays already in Deadlock's replay
+      folder are used, everything else is mouse-only.</p>
+    <label>deadlock-api key (optional, raises rate limits)
+      <input name="deadlock_api_key" value="{{ s.deadlock_api_key }}" autocomplete="off"></label>
+    <label>Seconds to wait after a session before fetching
+      <input name="fetch_delay_s" type="number" value="{{ s.fetch_delay_s }}"></label>
+    <label>Keep raw demos for (days)
+      <input name="demo_retention_days" type="number" value="{{ s.demo_retention_days }}"></label>
+  </fieldset>
+  <fieldset><legend>Mouse</legend>
+    <label>DPI <input name="dpi" type="number" value="{{ s.dpi }}"></label>
+    <label>Deadlock sensitivity (0 = measure it from replays)
+      <input name="deadlock_sensitivity" type="number" step="any" value="{{ s.deadlock_sensitivity }}"></label>
+    <label>Mousepad width (cm)
+      <input name="mousepad_width_cm" type="number" step="any" value="{{ s.mousepad_width_cm }}"></label>
+  </fieldset>
+  <fieldset><legend>Detection overrides (leave blank for automatic)</legend>
+    <label>Steam folder <input name="steam_path" value="{{ s.steam_path }}"></label>
+    <label>Steam account id (SteamID3, 0 = from loginusers.vdf)
+      <input name="steam_account_id" type="number" value="{{ s.steam_account_id }}"></label>
+    <label>Deadlock replay folder <input name="replay_folder" value="{{ s.replay_folder }}"></label>
+    <label>Game executables (comma separated)
+      <input name="game_exes" value="{{ s.game_exes | join(', ') }}"></label>
+  </fieldset>
+  <button type="submit">Save</button>
+</form>
+<p class="muted">Data folder: {{ home }} · demo parser boon-deadlock {{ boon }}</p>
+<p class="muted">AimCoach only listens to raw mouse input, reads files and makes HTTP requests.
+  It never touches the Deadlock process, draws overlays or sends input.</p>
+{% endblock %}
